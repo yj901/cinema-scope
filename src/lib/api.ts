@@ -51,6 +51,24 @@ export interface IGetTvResult {
   total_results: number;
 }
 
+export interface VideosResult {
+  iso_639_1: string;
+  iso_3166_1: string;
+  name: string;
+  key: string;
+  site: string;
+  size: number;
+  type: string;
+  official: boolean;
+  published_at: string;
+  id: string;
+}
+
+export interface IgetVideos {
+  id: number;
+  results: VideosResult[];
+}
+
 export interface TVcreatedBy {
   id: number;
   credit_id: string;
@@ -259,23 +277,10 @@ export async function searchTvContents(
   return res.json();
 }
 
-export async function getGenres() {
-  const res = await fetch(
-    `${BASE_PATH}/genre/movie/list?api_key=${API_KEY}&language=ko-kr`,
-    { cache: "no-store" }
-  );
-  return res.json();
-}
-
-export async function getReviews(movieId: number | undefined) {
-  const res = await fetch(
-    `${BASE_PATH}/movie/${movieId}/reviews?api_key=${API_KEY}&page=1`,
-    { cache: "no-store" }
-  );
-  return res.json();
-}
-
-export async function getVideos(id: number | undefined, type: "movie" | "tv") {
+export async function getVideos(
+  id: number | undefined,
+  type: "movie" | "tv"
+): Promise<IgetVideos> {
   const res = await fetch(
     `${BASE_PATH}/${type}/${id}/videos?api_key=${API_KEY}&language=ko-KR`,
     { cache: "no-store" }
@@ -286,7 +291,7 @@ export async function getVideos(id: number | undefined, type: "movie" | "tv") {
 export async function getVideosEN(
   id: number | undefined,
   type: "movie" | "tv"
-) {
+): Promise<IgetVideos> {
   const res = await fetch(
     `${BASE_PATH}/${type}/${id}/videos?api_key=${API_KEY}&language=en-US`,
     { cache: "no-store" }

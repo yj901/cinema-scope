@@ -73,7 +73,6 @@ function MainTmp({ type, sections }: MainTmpProps) {
         <MainBannerOrg
           data={bannerQuery.data?.results || []}
           onViewMore={handleModalOpen}
-          type={type}
           section={sections[0]}
         />
         <SlideSectionOrg

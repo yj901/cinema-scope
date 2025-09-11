@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Pagination, Thumbs } from "swiper/modules";
+import type { Swiper as SwiperClass } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
@@ -23,12 +24,11 @@ interface Section<T extends string> {
 interface BannerProps {
   data: IMovie[] | ITv[];
   onViewMore: (id: number) => void;
-  type: "movie" | "tv";
   section: Section<MovieSectionKey> | Section<TvSectionKey>;
 }
 
-function MainBannerOrg({ data, onViewMore, type, section }: BannerProps) {
-  const [thumbSwiper, setThumbSwiper] = useState<any>(null);
+function MainBannerOrg({ data, onViewMore, section }: BannerProps) {
+  const [thumbSwiper, setThumbSwiper] = useState<SwiperClass | null>(null);
 
   return (
     <section className="relative bannerSection overflow-hidden">

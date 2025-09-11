@@ -12,6 +12,7 @@ import {
   DetailTv,
   IGetDetailMovie,
   IGetDetailTv,
+  IgetVideos,
 } from "@/lib/api";
 import { makeImagePath } from "@/utils/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -35,12 +36,14 @@ function DetailModalOrg({ id, type, onClose }: DetailModalProps) {
   });
 
   //비디오 연결
-  const { data: videoData, isLoading: videoLoading } = useQuery<any>({
+  const { data: videoData, isLoading: videoLoading } = useQuery<IgetVideos>({
     queryKey: ["video", id, type],
     queryFn: () =>
       type === "movie" ? getVideos(id, type) : getVideosEN(id, type),
     enabled: !!id && !!type,
   });
+
+  console.log(videoData);
 
   if (detailLoading && videoLoading) {
     return (
@@ -115,14 +118,14 @@ function DetailModalOrg({ id, type, onClose }: DetailModalProps) {
                 </div>
               </div>
               {/* 무비 공식 영상 */}
-              {videoData?.results?.length > 0 && (
+              {videoData && videoData?.results?.length > 0 && (
                 <div>
                   <HeadlineH3Atm className="mt-[32px] sm:mt-[40px] mb-[8px] lg:mt-[30px] lg:mb-[12px] 2xl:mt-[35px] 2xl:mb-[15px]">
                     공식 영상
                   </HeadlineH3Atm>
                   <div className="videoWrap">
                     <YouTube
-                      videoId={videoData.results[0].key}
+                      videoId={videoData?.results[0].key}
                       opts={{
                         width: "100%",
                         height: "100%",
