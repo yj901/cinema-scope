@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import MainTmp from "@/components/templates/MainTmp";
 
 export default function Tvpg() {
   return (
-    <div>
+    <Suspense>
       <MainTmp
         type="tv"
         sections={[
@@ -11,6 +12,6 @@ export default function Tvpg() {
           { key: "topRatedTv", title: "TOP 시리즈" },
         ]}
       />
-    </div>
+    </Suspense>
   );
 }

@@ -43,8 +43,6 @@ function DetailModalOrg({ id, type, onClose }: DetailModalProps) {
     enabled: !!id && !!type,
   });
 
-  console.log(videoData);
-
   if (detailLoading && videoLoading) {
     return (
       <div className="flex items-center justify-center h-screen">

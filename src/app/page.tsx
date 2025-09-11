@@ -1,8 +1,8 @@
+import { Suspense } from "react";
 import MainTmp from "@/components/templates/MainTmp";
-
 export default function Home() {
   return (
-    <div>
+    <Suspense>
       <MainTmp
         type="movie"
         sections={[
@@ -11,6 +11,6 @@ export default function Home() {
           { key: "topRated", title: "역대 최고 영화 TOP 20" },
         ]}
       />
-    </div>
+    </Suspense>
   );
 }
