@@ -8,7 +8,7 @@ TMDB API를 활용해 **영화와 TV 시리즈 정보를 탐색**할 수 있는 
 
 ## 🔗 배포 사이트
 
-[배포 링크 바로가기](#https://cinema-scope-beryl.vercel.app/)
+[배포 링크 바로가기](https://cinema-scope-beryl.vercel.app/)
 
 ---
 
