@@ -1,10 +1,16 @@
+import MainTmp from "@/components/templates/MainTmp";
+
 export default function Home() {
   return (
     <div>
-      main test <a href="/">movie</a>
-      <ul>
-        <li className="text-lg">sample</li>
-      </ul>
+      <MainTmp
+        type="movie"
+        sections={[
+          { key: "nowPlaying", title: "현재 상영작" },
+          { key: "upComing", title: "개봉 예정작" },
+          { key: "topRated", title: "역대 최고 영화 TOP 20" },
+        ]}
+      />
     </div>
   );
 }

@@ -4,10 +4,10 @@ import SearchCardSkeletonMol from "@/components/molecules/SearchCardMol/Skeleton
 interface ListProps {
   items: any[];
   loading?: boolean;
+  handleModalOpen: (id: number) => void;
 }
 
-function SearchListOrg({ items, loading = false }: ListProps) {
-  console.log(items);
+function SearchListOrg({ items, loading = false, handleModalOpen }: ListProps) {
   if (loading) {
     return (
       <ul className="mt-[40px] mb-[140px] grid grid-cols-5 gap-4 gap-y-10">
@@ -24,7 +24,7 @@ function SearchListOrg({ items, loading = false }: ListProps) {
     <ul className="mt-[40px] mb-[140px] grid grid-cols-5 gap-4 gap-y-10">
       {items.map((item, i) => (
         <li key={i} className="cursor-pointer">
-          <SearchCardMol data={item} />
+          <SearchCardMol data={item} handleModalOpen={handleModalOpen} />
         </li>
       ))}
     </ul>

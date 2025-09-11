@@ -15,4 +15,129 @@ body {
   );
   --brand-dark: #111;
   --brand-light: #fafafa;
+  --bg-gradient: linear-gradient(270deg, rgba(0, 0, 0, 0) 15%, #000 100%);
+}
+
+.gradient-banner {
+  background: var(--bg-gradient);
+}
+
+.topSlideWrap {
+  position: relative;
+  width: 84%;
+  margin: 0 auto;
+  margin-top: -8.8vw;
+  overflow: hidden;
+  z-index: 10;
+  .swiper {
+    overflow: visible;
+    /* border: 1px solid #f00; */
+  }
+  .swiper-pagination {
+    /* border: 1px solid #f00; */
+    position: absolute;
+    z-index: 10;
+    width: auto;
+    bottom: auto;
+    left: auto;
+    right: 0;
+    top: -20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .swiper-pagination-bullet {
+      width: 8px;
+      height: 8px;
+      display: block;
+      background: #fff;
+      border-radius: 100px;
+      transition: opacity 0.3s;
+      opacity: 0.3;
+      cursor: pointer;
+      &.swiper-pagination-bullet-active {
+        display: block;
+        opacity: 1;
+      }
+    }
+    @media screen and (max-width: 1400px) {
+      gap: 5px;
+      .swiper-pagination-bullet {
+        width: 5px;
+        height: 5px;
+      }
+    }
+    @media screen and (max-width: 1024px) {
+      gap: 4px;
+      .swiper-pagination-bullet {
+        width: 4px;
+        height: 4px;
+      }
+    }
+    @media screen and (max-width: 768px) {
+      gap: 3px;
+      .swiper-pagination-bullet {
+        width: 3px;
+        height: 3px;
+      }
+    }
+  }
+}
+
+.sliderSection2 {
+  padding: 0 8%;
+  margin-top: 130px;
+  margin-bottom: 130px;
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 20;
+    backdrop-filter: blur(2px);
+    /* border: 1px solid #f00; */
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 20;
+    backdrop-filter: blur(2px);
+    /* border: 1px solid #f00; */
+  }
+  .sliderWrap2 {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    z-index: 10;
+    /* border: 1px solid #ff0; */
+    .swiper {
+      overflow: visible;
+    }
+  }
+}
+
+.videoWrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
 }

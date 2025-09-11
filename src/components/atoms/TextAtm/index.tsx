@@ -1,13 +1,23 @@
 import React from "react";
+import clsx from "clsx";
 
-export function TextBodyAtm({ children }: { children: React.ReactNode }) {
-  return <p className="text-lg">{children}</p>;
+interface TextProps {
+  children: React.ReactNode;
+  className?: string;
 }
 
-export function TextLabelAtm({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm">{children}</p>;
+export function TextBodyAtm({ children, className }: TextProps) {
+  return <p className={clsx("text-lg break-keep", className)}>{children}</p>;
 }
 
-export function TextCaptionAtm({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm opacity-50">{children}</p>;
+export function TextLabelAtm({ children, className }: TextProps) {
+  return <p className={clsx("text-sm break-keep", className)}>{children}</p>;
+}
+
+export function TextCaptionAtm({ children, className }: TextProps) {
+  return (
+    <p className={clsx("text-sm opacity-50 break-keep", className)}>
+      {children}
+    </p>
+  );
 }

@@ -1,4 +1,5 @@
 import { ImageIcon } from "lucide-react";
+import clsx from "clsx";
 
 interface BaseProps {
   src?: string;
@@ -6,46 +7,58 @@ interface BaseProps {
   className?: string;
 }
 
+// 공통 이미지 처리
+function FallbackImage({ className }: { className?: string }) {
+  return (
+    <div
+      className={clsx(
+        "h-full flex items-center justify-center bg-gray-200 text-gray-500",
+        className
+      )}
+    >
+      <ImageIcon size={80} strokeWidth={1.5} />
+    </div>
+  );
+}
+
 // 일반 이미지
-export function ImageAtm({ src, alt }: BaseProps) {
+export function ImageAtm({ src, alt, className }: BaseProps) {
   if (!src || src.includes("/null")) {
-    return (
-      <div
-        className={`h-full flex items-center justify-center bg-gray-200 text-gray-500 `}
-      >
-        <ImageIcon size={80} strokeWidth={1.5} />
-      </div>
-    );
+    return <FallbackImage className={className} />;
   }
-  return <img src={src} alt={alt} className={`w-full h-full object-cover`} />;
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={clsx("w-full h-full object-cover", className)}
+    />
+  );
 }
 
-// className={`w-full h-[530px] object-cover rounded-b-[20px]`}
-
-// 배너 이미지
-export function BannerAtm({ src, alt }: BaseProps) {
+//배너 이미지
+export function BannerAtm({ src, alt, className }: BaseProps) {
   if (!src || src.includes("/null")) {
-    return (
-      <div
-        className={`h-full flex items-center justify-center bg-gray-200 text-gray-500 `}
-      >
-        <ImageIcon size={80} strokeWidth={1.5} />
-      </div>
-    );
+    return <FallbackImage className={className} />;
   }
-  return <img src={src} alt={alt} className={`w-full h-screen object-cover`} />;
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={clsx("w-full h-screen object-cover", className)}
+    />
+  );
 }
 
-// 포스터 이미지
-export function PosterAtm({ src, alt }: BaseProps) {
+//  포스터 이미지
+export function PosterAtm({ src, alt, className }: BaseProps) {
   if (!src || src.includes("/null")) {
-    return (
-      <div
-        className={`h-full flex items-center justify-center bg-gray-200 text-gray-500 `}
-      >
-        <ImageIcon size={80} strokeWidth={1.5} />
-      </div>
-    );
+    return <FallbackImage className={className} />;
   }
-  return <img src={src} alt={alt} className={`w-full h-auto object-cover`} />;
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={clsx("w-full h-auto object-cover", className)}
+    />
+  );
 }

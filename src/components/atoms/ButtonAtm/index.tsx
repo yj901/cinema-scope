@@ -1,27 +1,26 @@
 import React from "react";
 import { ChevronRight, Search } from "lucide-react";
 import { motion } from "framer-motion";
+import clsx from "clsx";
 
-interface ViewMoreBtnProps {
-  children: React.ReactNode;
+interface BaseBtnProps {
+  children?: React.ReactNode;
   onClick?: () => void;
+  className?: string;
 }
 
-interface SearchIconProps {
-  onClick?: () => void;
-}
-
-interface ToggleBtnProps {
-  children: React.ReactNode;
+interface ToggleBtnProps extends BaseBtnProps {
   isActive?: boolean;
-  onClick?: () => void;
 }
 
-export function ViewMoreBtn({ children, onClick }: ViewMoreBtnProps) {
+export function ViewMoreBtn({ children, onClick, className }: BaseBtnProps) {
   return (
     <button
       onClick={onClick}
-      className="px-6 py-4 text-lg font-medium rounded-full flex items-center justify-center gap-3 text-white bg-[#fff]/10 hover:bg-[var(--brand-primary)] transition"
+      className={clsx(
+        "px-6 py-3 text-lg font-medium rounded-full flex items-center justify-center gap-3 text-white bg-white/10 cursor-pointer hover:bg-[var(--brand-primary)] transition",
+        className
+      )}
     >
       {children}
       <ChevronRight size={18} strokeWidth={1.5} color="#fff" />
@@ -29,11 +28,14 @@ export function ViewMoreBtn({ children, onClick }: ViewMoreBtnProps) {
   );
 }
 
-export function SearchIconBtn({ onClick }: SearchIconProps) {
+export function SearchIconBtn({ onClick, className }: BaseBtnProps) {
   return (
     <button
       onClick={onClick}
-      className="px-5 py-3 h-full rounded-full bg-[var(--brand-primary)] flex items-center justify-center  cursor-pointer absolute right-0"
+      className={clsx(
+        "px-5 py-3 h-full rounded-full bg-[var(--brand-primary)] flex items-center justify-center  cursor-pointer absolute right-0",
+        className
+      )}
     >
       <Search size={24} strokeWidth={2} color="#fff" />
     </button>

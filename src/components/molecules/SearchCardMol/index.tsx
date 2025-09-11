@@ -6,11 +6,15 @@ import { makeImagePath } from "@/utils/utils";
 
 interface CardProps {
   data: IMovie | ITv;
+  handleModalOpen: (id: number) => void;
 }
 
-function SearchCardMol({ data }: CardProps) {
+function SearchCardMol({ data, handleModalOpen }: CardProps) {
   return (
-    <div className="flex flex-col gap-2.5">
+    <div
+      className="flex flex-col gap-2.5"
+      onClick={() => handleModalOpen(data.id)}
+    >
       <figure className="aspect-[1/0.65] rounded-xl overflow-hidden">
         <ImageAtm
           src={makeImagePath(data.backdrop_path || data.poster_path, "w500")}
