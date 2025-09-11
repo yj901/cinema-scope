@@ -1,9 +1,10 @@
 import { HeadlineH1Atm } from "@/components/atoms/HeadlineAtm";
 import { ViewMoreBtn } from "@/components/atoms/ButtonAtm";
 import { TextBodyAtm } from "@/components/atoms/TextAtm";
+import { IMovie, ITv } from "@/lib/api";
 
 interface TextProps {
-  data: any;
+  data: IMovie | ITv;
   onViewMore: (id: number) => void;
 }
 

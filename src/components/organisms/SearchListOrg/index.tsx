@@ -1,8 +1,9 @@
 import SearchCardMol from "@/components/molecules/SearchCardMol";
 import SearchCardSkeletonMol from "@/components/molecules/SearchCardMol/SkeletonMol";
+import { IMovie, ITv } from "@/lib/api";
 
 interface ListProps {
-  items: any[];
+  items: (IMovie | ITv)[];
   loading?: boolean;
   handleModalOpen: (id: number) => void;
 }

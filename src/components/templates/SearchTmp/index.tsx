@@ -8,19 +8,13 @@ import { HeadlineH2Atm } from "@/components/atoms/HeadlineAtm";
 import { TextBodyAtm } from "@/components/atoms/TextAtm";
 import { ViewMoreBtn } from "@/components/atoms/ButtonAtm";
 import SearchListOrg from "@/components/organisms/SearchListOrg";
-import {
-  searchContents,
-  searchTvContents,
-  IGetMovieResult,
-  IGetTvResult,
-} from "@/lib/api";
+import { searchContents, searchTvContents, IMovie, ITv } from "@/lib/api";
 import DetailModalOrg from "@/components/organisms/DetailModalOrg";
-import { useQuery } from "@tanstack/react-query";
 
 function SearchTmp() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [items, setItems] = useState<any[]>([]);
+  const [items, setItems] = useState<(IMovie | ITv)[]>([]);
   const [loading, setLoading] = useState(false);
 
   const searchParams = useSearchParams();
@@ -31,13 +25,6 @@ function SearchTmp() {
 
   const selectedId = searchParams.get("detailId");
   const selectedType = searchParams.get("content");
-
-  const { data, isLoading } = useQuery<IGetMovieResult | IGetTvResult>({
-    queryKey: ["search", query, type],
-    queryFn: () =>
-      type === "movie" ? searchContents(query) : searchTvContents(query),
-    enabled: !!query,
-  });
 
   const handleModalOpen = (id: number) => {
     const params = new URLSearchParams(searchParams);
@@ -68,6 +55,7 @@ function SearchTmp() {
     setItems([]);
   }, [query, type]);
 
+  //데이터 호출
   useEffect(() => {
     if (!query) return;
 
@@ -77,7 +65,7 @@ function SearchTmp() {
         type === "movie"
           ? await searchContents(query, page)
           : await searchTvContents(query, page);
-      setItems((prev) => [...prev, ...data.results]);
+      setItems((prev) => [...prev, ...(data.results as (IMovie | ITv)[])]);
       setTotalPages(data.total_pages);
       setLoading(false);
     };
@@ -111,21 +99,21 @@ function SearchTmp() {
             {items && items.length > 0 ? (
               <>
                 <HeadlineH2Atm>
-                  "{query}" 검색 결과 ({items.length}건)
+                  &quot;{query}&quot; 검색 결과 ({items.length}건)
                 </HeadlineH2Atm>
                 <SearchListOrg
                   items={items}
-                  loading={isLoading}
+                  loading={loading}
                   handleModalOpen={handleModalOpen}
                 />
               </>
             ) : (
               <>
                 <HeadlineH2Atm>
-                  "{query}" 검색 결과 ({items.length}건)
+                  &quot;{query}&quot; 검색 결과 ({items.length}건)
                 </HeadlineH2Atm>
                 <TextBodyAtm className="text-center py-[16vh] mt-10 text-[#aaa] ">
-                  검색하신 "{query}"에 대한 검색 결과가 없습니다.
+                  검색하신 &quot;{query}&quot;에 대한 검색 결과가 없습니다.
                 </TextBodyAtm>
               </>
             )}
