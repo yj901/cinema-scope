@@ -15,7 +15,7 @@ function SearchBoxMol({ value, onChange, onSearch }: SearchBoxProps) {
         e.preventDefault();
         onSearch();
       }}
-      className="relative flex w-[610px]"
+      className="relative flex w-[74vw] md:w-[510px] lg:w-[610px]"
     >
       <InputTextAtm
         type="text"

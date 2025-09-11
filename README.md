@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎬 CINEMASCOPE
 
-## Getting Started
+TMDB API를 활용해 **영화와 TV 시리즈 정보를 탐색**할 수 있는 Next.js 기반 웹앱입니다.  
+현재 상영작·개봉 예정작·TOP 영화, 방영 중·오늘 방영작·TOP 시리즈 등 다양한 콘텐츠를 섹션별로 제공하며,  
+검색 기능을 통해 원하는 작품을 찾아보고 상세 정보를 모달로 확인할 수 있습니다.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🔗 배포 사이트
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[배포 링크 바로가기](#)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✨ 주요 기능
 
-## Learn More
+- **영화** : 현재 상영작, 개봉 예정작, 역대 최고 영화 TOP 20 제공
+- **TV 시리즈** : 현재 방영작, 오늘 방영작, TOP 시리즈 제공
+- **검색 기능** : 영화/TV 프로그램 통합 검색, 검색 결과 건수 표시 및 리스트 출력
+- **결과 확장** : "더 불러오기" 버튼으로 추가 페이지 로딩
+- **상세 보기** : 검색 결과 항목 클릭 시 상세 정보 모달 확인
+- **반응형 UI** : Tailwind CSS 기반 다양한 화면 크기 대응
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ 사용 기술
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Framework** : Next.js 15
+- **Language** : TypeScript
+- **Styling** : Tailwind CSS
+- **Data Fetching** : React Query (@tanstack/react-query)
+- **API** : TMDB API
+- **Deployment** : Vercel

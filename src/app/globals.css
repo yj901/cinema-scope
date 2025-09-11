@@ -13,8 +13,6 @@ body {
     rgba(216, 15, 15, 0.7) 0%,
     rgba(221, 66, 66, 0.1) 100%
   );
-  --brand-dark: #111;
-  --brand-light: #fafafa;
   --bg-gradient: linear-gradient(270deg, rgba(0, 0, 0, 0) 15%, #000 100%);
 }
 
@@ -24,11 +22,38 @@ body {
 
 .topSlideWrap {
   position: relative;
-  width: 84%;
+  width: 94%;
   margin: 0 auto;
-  margin-top: -8.8vw;
-  overflow: hidden;
+  margin-top: -32vw;
+  /* overflow: hidden; */
   z-index: 10;
+
+  .swiper {
+    margin: 0 10%;
+  }
+
+  @media screen and (min-width: 500px) {
+    & {
+      width: 94%;
+      overflow: hidden;
+      margin-top: -15vw;
+      .swiper {
+        margin: 0 0%;
+      }
+    }
+  }
+  @media screen and (min-width: 1024px) {
+    & {
+      width: 90%;
+      margin-top: -8.8vw;
+    }
+  }
+  @media screen and (min-width: 1536px) {
+    & {
+      width: 84%;
+    }
+  }
+
   .swiper {
     overflow: visible;
     /* border: 1px solid #f00; */
@@ -59,42 +84,39 @@ body {
         opacity: 1;
       }
     }
-    @media screen and (max-width: 1400px) {
+    @media screen and (max-width: 1024px) {
       gap: 5px;
       .swiper-pagination-bullet {
         width: 5px;
         height: 5px;
       }
     }
-    @media screen and (max-width: 1024px) {
+    @media screen and (max-width: 768px) {
       gap: 4px;
       .swiper-pagination-bullet {
         width: 4px;
         height: 4px;
       }
     }
-    @media screen and (max-width: 768px) {
-      gap: 3px;
-      .swiper-pagination-bullet {
-        width: 3px;
-        height: 3px;
-      }
+    @media screen and (max-width: 500px) {
+      display: none;
     }
   }
 }
 
 .sliderSection2 {
-  padding: 0 8%;
-  margin-top: 130px;
-  margin-bottom: 130px;
+  padding: 0 3%;
+  margin-top: 70px;
+  margin-bottom: 70px;
   position: relative;
   overflow: hidden;
   &::before {
     content: "";
     position: absolute;
+    display: none;
     top: 0;
     left: 0;
-    width: 8%;
+    width: 13%;
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
     z-index: 20;
@@ -104,9 +126,10 @@ body {
   &::after {
     content: "";
     position: absolute;
+    display: none;
     top: 0;
     right: 0;
-    width: 8%;
+    width: 13%;
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
     z-index: 20;
@@ -115,12 +138,60 @@ body {
   }
   .sliderWrap2 {
     position: relative;
-    width: 100%;
+    width: 74%;
     margin: 0 auto;
     z-index: 10;
     /* border: 1px solid #ff0; */
     .swiper {
       overflow: visible;
+    }
+  }
+
+  @media screen and (min-width: 500px) {
+    & {
+      &::before,
+      &::after {
+        width: 3%;
+        display: block;
+      }
+      .sliderWrap2 {
+        position: relative;
+        width: 100%;
+        margin: 0 auto;
+        z-index: 10;
+        /* border: 1px solid #ff0; */
+        .swiper {
+          overflow: visible;
+        }
+      }
+    }
+  }
+  @media screen and (min-width: 768px) {
+    & {
+      margin-top: 90px;
+      margin-bottom: 90px;
+    }
+  }
+  @media screen and (min-width: 1024px) {
+    & {
+      padding: 0 5%;
+      margin-top: 110px;
+      margin-bottom: 110px;
+      &::before,
+      &::after {
+        width: 5%;
+      }
+    }
+  }
+  @media screen and (min-width: 1536px) {
+    & {
+      padding: 0 8%;
+      margin-top: 130px;
+      margin-bottom: 130px;
+      &::before,
+      &::after {
+        width: 8%;
+      }
     }
   }
 }

@@ -238,20 +238,22 @@ export async function popularTv(): Promise<IGetTvResult> {
 }
 
 export async function searchContents(
-  keyword: string | null
+  keyword: string | null,
+  page: number = 1
 ): Promise<IGetMovieResult> {
   const res = await fetch(
-    `${BASE_PATH}/search/movie?api_key=${API_KEY}&query=${keyword}&include_adult=false&language=ko-kr&page=1`,
+    `${BASE_PATH}/search/movie?api_key=${API_KEY}&query=${keyword}&include_adult=false&language=ko-kr&page=${page}`,
     { cache: "no-store" }
   );
   return res.json();
 }
 
 export async function searchTvContents(
-  keyword: string | null
+  keyword: string | null,
+  page: number = 1
 ): Promise<IGetTvResult> {
   const res = await fetch(
-    `${BASE_PATH}/search/tv?api_key=${API_KEY}&query=${keyword}&include_adult=false&language=ko-kr&page=1`,
+    `${BASE_PATH}/search/tv?api_key=${API_KEY}&query=${keyword}&include_adult=false&language=ko-kr&page=${page}`,
     { cache: "no-store" }
   );
   return res.json();

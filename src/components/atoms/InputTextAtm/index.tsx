@@ -19,7 +19,7 @@ function InputTextAtm({
       placeholder={placeholder}
       value={value}
       onChange={onChange}
-      className="w-full px-4 py-3 text-base text-[#222] bg-white placeholder-[#ccc] rounded-full focus:outline-none"
+      className="w-full pl-[24px] pr-[62px] sm:pr-[68px] lg:pr-[75px] py-2 sm:py-2.5 md:py-3 text-[14.5px] md:text-base lg:text-lg text-[#222] bg-white rounded-full placeholder:text-[#ccc] placeholder:opacity-100 placeholder:transition-opacity focus:outline-none focus:placeholder:opacity-0"
     />
   );
 }

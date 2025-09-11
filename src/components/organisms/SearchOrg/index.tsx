@@ -13,10 +13,11 @@ function SearchOrg() {
   const handleSearch = () => {
     if (!query.trim()) return;
     router.push(`/search?q=${query}&type=${type}`);
+    setQuery("");
   };
 
   return (
-    <div className="flex flex-col items-center-safe justify-center gap-7">
+    <div className="flex flex-col items-center-safe justify-center gap-5 md:gap-6 lg:gap-7">
       <SearchBoxMol
         value={query}
         onChange={(e) => setQuery(e.target.value)}

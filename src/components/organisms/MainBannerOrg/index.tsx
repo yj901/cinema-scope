@@ -31,7 +31,7 @@ function MainBannerOrg({ data, onViewMore, type, section }: BannerProps) {
   const [thumbSwiper, setThumbSwiper] = useState<any>(null);
 
   return (
-    <section className="relative">
+    <section className="relative bannerSection overflow-hidden">
       <Swiper
         modules={[Autoplay, EffectFade, Thumbs]}
         effect="fade"
@@ -41,11 +41,11 @@ function MainBannerOrg({ data, onViewMore, type, section }: BannerProps) {
         loop={false}
         loopAdditionalSlides={data.length}
         thumbs={{ swiper: thumbSwiper }}
-        className="w-full h-full"
+        className="w-full md:h-full h-[600px]"
       >
         {data.map((item, i) => (
           <SwiperSlide key={`${item.id}-${i}`}>
-            <div className="relative w-full h-screen flex items-center">
+            <div className="relative w-full h-[600px] md:h-screen flex items-center">
               {/* 배너 텍스트 */}
               <BannerTextMol data={item} onViewMore={onViewMore} />
               {/* 배너 배경 */}
@@ -62,7 +62,9 @@ function MainBannerOrg({ data, onViewMore, type, section }: BannerProps) {
       </Swiper>
 
       <div className="topSlideWrap">
-        <HeadlineH2Atm className={"mb-[30px]"}>{section.title}</HeadlineH2Atm>
+        <HeadlineH2Atm className={"mb-[12px] lg:mb-[22px] 2xl:mb-[30px]"}>
+          {section.title}
+        </HeadlineH2Atm>
         <Swiper
           spaceBetween={14}
           slidesPerView={5}
@@ -75,7 +77,28 @@ function MainBannerOrg({ data, onViewMore, type, section }: BannerProps) {
           onSwiper={setThumbSwiper}
           breakpoints={{
             0: {
+              slidesPerView: 1,
+              slidesPerGroup: 1,
+              spaceBetween: 8,
+            },
+            500: {
+              slidesPerView: 3,
+              slidesPerGroup: 3,
+              spaceBetween: 8,
+            },
+            768: {
+              slidesPerView: 3,
+              slidesPerGroup: 3,
+              spaceBetween: 10,
+            },
+            1024: {
               slidesPerView: 5,
+              slidesPerGroup: 5,
+              spaceBetween: 10,
+            },
+            1536: {
+              slidesPerView: 5,
+              slidesPerGroup: 5,
               spaceBetween: 14,
             },
           }}

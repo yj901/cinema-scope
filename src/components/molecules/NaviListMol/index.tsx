@@ -14,7 +14,7 @@ function NavListMol() {
   const pathname = usePathname();
 
   return (
-    <div className="flex items-center gap-8">
+    <div className="flex items-center gap-[15px] sm:gap-[20px] md:gap-[25px] xl:gap-8">
       {items.map((item) => (
         <Link key={item.label} href={item.href}>
           <NavItemAtm label={item.label} active={pathname === item.href} />

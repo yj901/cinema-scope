@@ -12,10 +12,10 @@ interface CardProps {
 function SlideCardMol({ data, handleModalOpen }: CardProps) {
   return (
     <div
-      className="relative flex items-center justify-center cursor-pointer"
+      className="relative flex items-center justify-center cursor-pointer overflow-hidden rounded-xl"
       onClick={() => handleModalOpen(data.id)}
     >
-      <div className="aspect-[1/0.65] rounded-xl overflow-hidden w-full">
+      <div className="aspect-[1/0.65] overflow-hidden w-full">
         <div className="absolute w-full h-full  flex items-center justify-center opacity-0 transition hover:opacity-100 hover:bg-black/70">
           <TextBodyAtm className="text-center w-[80%]">
             {"title" in data ? data.title : data.name}

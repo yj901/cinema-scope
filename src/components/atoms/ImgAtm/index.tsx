@@ -7,7 +7,7 @@ interface BaseProps {
   className?: string;
 }
 
-// 공통 이미지 처리
+// 공통 이미지
 function FallbackImage({ className }: { className?: string }) {
   return (
     <div
