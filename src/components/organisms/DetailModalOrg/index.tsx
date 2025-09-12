@@ -55,7 +55,7 @@ function DetailModalOrg({ id, type, onClose }: DetailModalProps) {
     <div className="fixed inset-0 z-2000 overflow-y-auto">
       <div className="relative flex justify-center">
         <div
-          className="backDrop absolute top-0 left-0 w-full h-full min-h-full bg-black/40 z-100"
+          className="backDrop absolute top-0 left-0 w-full h-full min-h-full bg-black/46 backdrop-blur-[5px] z-100"
           onClick={onClose}
         ></div>
         <div>
