@@ -61,7 +61,7 @@ export function PosterAtm({ src, alt, className }: BaseProps) {
       src={src}
       alt={alt}
       className={clsx("w-full h-auto object-cover", className)}
-      loading="lazy"
+      loading="eager"
     />
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, RefreshCw } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { HeadlineH2Atm } from "@/components/atoms/HeadlineAtm";
 import { TextBodyAtm } from "@/components/atoms/TextAtm";
 import { ResetBtn } from "@/components/atoms/ButtonAtm";

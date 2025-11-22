@@ -201,56 +201,49 @@ export interface IGetDetailMovie {
 
 export async function nowPlaying(): Promise<IGetMovieResult> {
   const res = await fetch(
-    `${BASE_PATH}/movie/now_playing?api_key=${API_KEY}&language=ko-kr&page=1&region=kr`,
-    { cache: "no-store" }
+    `${BASE_PATH}/movie/now_playing?api_key=${API_KEY}&language=ko-kr&page=1&region=kr`
   );
   return res.json();
 }
 
 export async function upComing(): Promise<IGetMovieResult> {
   const res = await fetch(
-    `${BASE_PATH}/movie/upcoming?api_key=${API_KEY}&language=ko-kr&page=1&region=kr`,
-    { cache: "no-store" }
+    `${BASE_PATH}/movie/upcoming?api_key=${API_KEY}&language=ko-kr&page=1&region=kr`
   );
   return res.json();
 }
 
 export async function topRated(): Promise<IGetMovieResult> {
   const res = await fetch(
-    `${BASE_PATH}/movie/top_rated?api_key=${API_KEY}&language=ko-kr&page=1`,
-    { cache: "no-store" }
+    `${BASE_PATH}/movie/top_rated?api_key=${API_KEY}&language=ko-kr&page=1`
   );
   return res.json();
 }
 
 export async function onTheAir(): Promise<IGetTvResult> {
   const res = await fetch(
-    `${BASE_PATH}/tv/on_the_air?api_key=${API_KEY}&language=ko-kr&page=1`,
-    { cache: "no-store" }
+    `${BASE_PATH}/tv/on_the_air?api_key=${API_KEY}&language=ko-kr&page=1`
   );
   return res.json();
 }
 
 export async function airingToday(): Promise<IGetTvResult> {
   const res = await fetch(
-    `${BASE_PATH}/tv/airing_today?api_key=${API_KEY}&language=ko-kr&page=1`,
-    { cache: "no-store" }
+    `${BASE_PATH}/tv/airing_today?api_key=${API_KEY}&language=ko-kr&page=1`
   );
   return res.json();
 }
 
 export async function topRatedTv(): Promise<IGetTvResult> {
   const res = await fetch(
-    `${BASE_PATH}/tv/top_rated?api_key=${API_KEY}&language=ko-kr&page=1`,
-    { cache: "no-store" }
+    `${BASE_PATH}/tv/top_rated?api_key=${API_KEY}&language=ko-kr&page=1`
   );
   return res.json();
 }
 
 export async function popularTv(): Promise<IGetTvResult> {
   const res = await fetch(
-    `${BASE_PATH}/tv/popular?api_key=${API_KEY}&language=ko-kr&page=1`,
-    { cache: "no-store" }
+    `${BASE_PATH}/tv/popular?api_key=${API_KEY}&language=ko-kr&page=1`
   );
   return res.json();
 }
@@ -260,8 +253,7 @@ export async function searchContents(
   page: number = 1
 ): Promise<IGetMovieResult> {
   const res = await fetch(
-    `${BASE_PATH}/search/movie?api_key=${API_KEY}&query=${keyword}&include_adult=false&language=ko-kr&page=${page}`,
-    { cache: "no-store" }
+    `${BASE_PATH}/search/movie?api_key=${API_KEY}&query=${keyword}&include_adult=false&language=ko-kr&page=${page}`
   );
   return res.json();
 }
@@ -271,8 +263,7 @@ export async function searchTvContents(
   page: number = 1
 ): Promise<IGetTvResult> {
   const res = await fetch(
-    `${BASE_PATH}/search/tv?api_key=${API_KEY}&query=${keyword}&include_adult=false&language=ko-kr&page=${page}`,
-    { cache: "no-store" }
+    `${BASE_PATH}/search/tv?api_key=${API_KEY}&query=${keyword}&include_adult=false&language=ko-kr&page=${page}`
   );
   return res.json();
 }
@@ -282,8 +273,7 @@ export async function getVideos(
   type: "movie" | "tv"
 ): Promise<IgetVideos> {
   const res = await fetch(
-    `${BASE_PATH}/${type}/${id}/videos?api_key=${API_KEY}&language=ko-KR`,
-    { cache: "no-store" }
+    `${BASE_PATH}/${type}/${id}/videos?api_key=${API_KEY}&language=ko-KR`
   );
   return res.json();
 }
@@ -293,24 +283,21 @@ export async function getVideosEN(
   type: "movie" | "tv"
 ): Promise<IgetVideos> {
   const res = await fetch(
-    `${BASE_PATH}/${type}/${id}/videos?api_key=${API_KEY}&language=en-US`,
-    { cache: "no-store" }
+    `${BASE_PATH}/${type}/${id}/videos?api_key=${API_KEY}&language=en-US`
   );
   return res.json();
 }
 
 export async function DetailMovie(id: number | null): Promise<IGetDetailMovie> {
   const res = await fetch(
-    `${BASE_PATH}/movie/${id}?api_key=${API_KEY}&language=ko-KR`,
-    { cache: "no-store" }
+    `${BASE_PATH}/movie/${id}?api_key=${API_KEY}&language=ko-KR`
   );
   return res.json();
 }
 
 export async function DetailTv(id: number | null): Promise<IGetDetailTv> {
   const res = await fetch(
-    `${BASE_PATH}/tv/${id}?api_key=${API_KEY}&language=ko-KR`,
-    { cache: "no-store" }
+    `${BASE_PATH}/tv/${id}?api_key=${API_KEY}&language=ko-KR`
   );
   return res.json();
 }
