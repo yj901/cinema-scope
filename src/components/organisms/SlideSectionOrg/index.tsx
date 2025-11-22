@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -7,7 +8,7 @@ import "swiper/css/effect-fade";
 
 import { HeadlineH2Atm } from "@/components/atoms/HeadlineAtm";
 import SlideCardMol from "@/components/molecules/SlideCardMol";
-import { IGetMovieResult, IGetTvResult } from "@/lib/api";
+import { IGetMovieResult, IGetTvResult, IMovie, ITv } from "@/lib/api";
 import {
   nowPlaying,
   upComing,
@@ -16,8 +17,7 @@ import {
   airingToday,
   topRatedTv,
 } from "@/lib/api";
-import { useQuery } from "@tanstack/react-query";
-import { MoonLoader } from "react-spinners";
+import { useSuspenseQuery } from "@tanstack/react-query";
 
 type MovieSectionKey = "nowPlaying" | "upComing" | "topRated";
 type TvSectionKey = "onTheAir" | "airingToday" | "topRatedTv";
@@ -28,31 +28,12 @@ interface Section<T extends string> {
 }
 
 interface SlideProps {
-  type: "movie" | "tv";
+  data: (IMovie | ITv)[];
   section: Section<MovieSectionKey> | Section<TvSectionKey>;
   handleModalOpen: (id: number) => void;
 }
 
-function SlideSectionOrg({ type, section, handleModalOpen }: SlideProps) {
-  const movieFetchers = { nowPlaying, upComing, topRated };
-  const tvFetchers = { onTheAir, airingToday, topRatedTv };
-
-  const fetcher =
-    type === "movie"
-      ? movieFetchers[section.key as MovieSectionKey]
-      : tvFetchers[section.key as TvSectionKey];
-
-  const { data, isLoading } = useQuery<IGetMovieResult | IGetTvResult>({
-    queryKey: [type, section.key],
-    queryFn: fetcher,
-  });
-  if (isLoading)
-    return (
-      <div className="flex items-center justify-center ">
-        <MoonLoader size={50} color="#ffffff" />
-      </div>
-    );
-
+function SlideSectionOrg({ data, section, handleModalOpen }: SlideProps) {
   return (
     <section className="sliderSection2">
       <HeadlineH2Atm className={"mb-[12px] lg:mb-[22px] 2xl:mb-[30px]"}>
@@ -95,7 +76,7 @@ function SlideSectionOrg({ type, section, handleModalOpen }: SlideProps) {
             },
           }}
         >
-          {data?.results.map((item, i) => (
+          {data.map((item, i) => (
             <SwiperSlide key={`${item.id}-${i}`}>
               <SlideCardMol data={item} handleModalOpen={handleModalOpen} />
             </SwiperSlide>
@@ -106,4 +87,4 @@ function SlideSectionOrg({ type, section, handleModalOpen }: SlideProps) {
   );
 }
 
-export default SlideSectionOrg;
+export default React.memo(SlideSectionOrg);

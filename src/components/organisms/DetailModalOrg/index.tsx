@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import { ImageAtm, PosterAtm } from "@/components/atoms/ImgAtm";
 import { HeadlineH2Atm, HeadlineH3Atm } from "@/components/atoms/HeadlineAtm";
 import TagListMol from "@/components/molecules/TagListMol";
@@ -145,4 +146,4 @@ function DetailModalOrg({ id, type, onClose }: DetailModalProps) {
   );
 }
 
-export default DetailModalOrg;
+export default React.memo(DetailModalOrg);

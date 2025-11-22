@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import MainTmp from "@/components/templates/MainTmp";
+import { MainLoadingMol } from "@/components/molecules/LoadingMol";
+
 export default function Home() {
   return (
-    <Suspense>
+    <Suspense fallback={<MainLoadingMol />}>
       <MainTmp
         type="movie"
         sections={[

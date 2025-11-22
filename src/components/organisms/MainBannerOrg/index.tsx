@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Pagination, Thumbs } from "swiper/modules";
 import type { Swiper as SwiperClass } from "swiper";
@@ -114,4 +114,4 @@ function MainBannerOrg({ data, onViewMore, section }: BannerProps) {
   );
 }
 
-export default MainBannerOrg;
+export default React.memo(MainBannerOrg);

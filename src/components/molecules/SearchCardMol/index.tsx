@@ -26,4 +26,4 @@ function SearchCardMol({ data, handleModalOpen }: CardProps) {
   );
 }
 
-export default SearchCardMol;
+export default React.memo(SearchCardMol);

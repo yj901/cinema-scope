@@ -1,14 +1,22 @@
 "use client";
 
-import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useCallback, useEffect } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import {
+  nowPlaying,
+  onTheAir,
+  IGetMovieResult,
+  IGetTvResult,
+  upComing,
+  topRated,
+  airingToday,
+  topRatedTv,
+} from "@/lib/api";
+import { validateId, validateType } from "@/utils/validation";
 import MainBannerOrg from "@/components/organisms/MainBannerOrg";
 import SlideSectionOrg from "@/components/organisms/SlideSectionOrg";
 import DetailModalOrg from "@/components/organisms/DetailModalOrg";
-import { nowPlaying, onTheAir } from "@/lib/api";
-import { IGetMovieResult, IGetTvResult } from "@/lib/api";
-import { MoonLoader } from "react-spinners";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 type MovieSectionKey = "nowPlaying" | "upComing" | "topRated";
 type TvSectionKey = "onTheAir" | "airingToday" | "topRatedTv";
@@ -28,29 +36,51 @@ function MainTmp({ type, sections }: MainTmpProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const selectedId = searchParams.get("detailId");
-  const selectedType = searchParams.get("content");
+  const detailIdParam = searchParams.get("detailId");
+  const contentParam = searchParams.get("content");
 
-  //메인배너 데이터 연결
-  const bannerQuery = useQuery<IGetMovieResult | IGetTvResult>({
-    queryKey: [type, sections[0].key],
-    queryFn: () => (type === "movie" ? nowPlaying() : onTheAir()),
+  const selectedId = validateId(detailIdParam);
+  const selectedType = validateType(contentParam);
+
+  const movieFetchers = { nowPlaying, upComing, topRated };
+  const tvFetchers = { onTheAir, airingToday, topRatedTv };
+  const fetchers = type === "movie" ? movieFetchers : tvFetchers;
+
+  //메인배너 + 첫번째 슬라이드 리스트 데이터 연결
+  const { data: bannerData } = useSuspenseQuery<IGetMovieResult | IGetTvResult>(
+    {
+      queryKey: [type, sections[0].key],
+      queryFn: fetchers[sections[0].key as keyof typeof fetchers],
+    }
+  );
+  //두번째 슬라이드
+  const { data: slider2Data } = useSuspenseQuery<
+    IGetMovieResult | IGetTvResult
+  >({
+    queryKey: [type, sections[1].key],
+    queryFn: fetchers[sections[1].key as keyof typeof fetchers],
+  });
+  //세번째 슬라이드
+  const { data: slider3Data } = useSuspenseQuery<
+    IGetMovieResult | IGetTvResult
+  >({
+    queryKey: [type, sections[2].key],
+    queryFn: fetchers[sections[2].key as keyof typeof fetchers],
   });
 
-  const handleModalOpen = (id: number) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("detailId", id.toString());
-    params.set("content", type);
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
-  };
+  const handleModalOpen = useCallback(
+    (id: number) => {
+      const params = new URLSearchParams();
+      params.set("detailId", id.toString());
+      params.set("content", type);
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    },
+    [pathname, type, router]
+  );
 
-  const handleClose = () => {
-    const params = new URLSearchParams(searchParams);
-    params.delete("detailId");
-    params.delete("content");
-    const query = params.toString();
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  };
+  const handleClose = useCallback(() => {
+    router.push(pathname, { scroll: false });
+  }, [pathname, router]);
 
   useEffect(() => {
     if (selectedType && selectedId) {
@@ -60,28 +90,31 @@ function MainTmp({ type, sections }: MainTmpProps) {
     }
   }, [selectedId, selectedType]);
 
-  if (bannerQuery.isLoading)
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <MoonLoader size={50} color="#ffffff" />
-      </div>
-    );
+  useEffect(() => {
+    if (detailIdParam || contentParam) {
+      if (!selectedId || !selectedType) {
+        router.replace(pathname);
+      }
+    }
+  }, [detailIdParam, contentParam, selectedId, selectedType, router, pathname]);
 
   return (
     <>
       <div className="relative">
         <MainBannerOrg
-          data={bannerQuery.data?.results || []}
+          data={bannerData?.results || []}
           onViewMore={handleModalOpen}
           section={sections[0]}
         />
+
         <SlideSectionOrg
-          type={type}
+          data={slider2Data?.results || []}
           section={sections[1]}
           handleModalOpen={handleModalOpen}
         />
+
         <SlideSectionOrg
-          type={type}
+          data={slider3Data?.results || []}
           section={sections[2]}
           handleModalOpen={handleModalOpen}
         />
@@ -90,7 +123,7 @@ function MainTmp({ type, sections }: MainTmpProps) {
         <DetailModalOrg
           id={Number(selectedId)}
           onClose={handleClose}
-          type={selectedType as "movie" | "tv"}
+          type={selectedType}
         />
       )}
     </>

@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import SearchTmp from "@/components/templates/SearchTmp";
-import LoadingMol from "@/components/molecules/LoadingMol";
+import { MainLoadingMol } from "@/components/molecules/LoadingMol";
 
 async function SearchPg() {
   return (
-    <Suspense fallback={<LoadingMol />}>
+    <Suspense fallback={<MainLoadingMol />}>
       <SearchTmp />
     </Suspense>
   );

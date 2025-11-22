@@ -30,4 +30,4 @@ function SlideCardMol({ data, handleModalOpen }: CardProps) {
   );
 }
 
-export default SlideCardMol;
+export default React.memo(SlideCardMol);

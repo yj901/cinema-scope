@@ -31,6 +31,7 @@ export function ImageAtm({ src, alt, className }: BaseProps) {
       src={src}
       alt={alt}
       className={clsx("w-full h-full object-cover", className)}
+      loading="lazy"
     />
   );
 }
@@ -45,6 +46,7 @@ export function BannerAtm({ src, alt, className }: BaseProps) {
       src={src}
       alt={alt}
       className={clsx("w-full h-screen object-cover", className)}
+      loading="eager"
     />
   );
 }
@@ -59,6 +61,7 @@ export function PosterAtm({ src, alt, className }: BaseProps) {
       src={src}
       alt={alt}
       className={clsx("w-full h-auto object-cover", className)}
+      loading="lazy"
     />
   );
 }

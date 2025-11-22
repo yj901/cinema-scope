@@ -1,14 +1,15 @@
 "use client";
 
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import clsx from "clsx";
+import { searchContents, searchTvContents, IMovie, ITv } from "@/lib/api";
+import { validateId, validateType } from "@/utils/validation";
 import SearchOrg from "@/components/organisms/SearchOrg";
 import { HeadlineH2Atm } from "@/components/atoms/HeadlineAtm";
 import { TextBodyAtm } from "@/components/atoms/TextAtm";
 import { ViewMoreBtn } from "@/components/atoms/ButtonAtm";
 import SearchListOrg from "@/components/organisms/SearchListOrg";
-import { searchContents, searchTvContents, IMovie, ITv } from "@/lib/api";
 import DetailModalOrg from "@/components/organisms/DetailModalOrg";
 
 function SearchTmp() {
@@ -18,28 +19,46 @@ function SearchTmp() {
   const [loading, setLoading] = useState(false);
 
   const searchParams = useSearchParams();
-  const query = searchParams.get("q") ?? "";
-  const type = (searchParams.get("type") as "movie" | "tv") ?? "movie";
   const router = useRouter();
   const pathname = usePathname();
 
-  const selectedId = searchParams.get("detailId");
-  const selectedType = searchParams.get("content");
+  const query = searchParams.get("q") ?? "";
+  const typeParam = searchParams.get("type");
 
-  const handleModalOpen = (id: number) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("detailId", id.toString());
-    params.set("content", type);
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
-  };
+  const type: "movie" | "tv" =
+    typeParam === "movie" || typeParam === "tv" ? typeParam : "movie";
 
-  const handleClose = () => {
-    const params = new URLSearchParams(searchParams);
-    params.delete("detailId");
-    params.delete("content");
-    const query = params.toString();
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  };
+  const detailIdParam = searchParams.get("detailId");
+  const contentParam = searchParams.get("content");
+
+  const selectedId = validateId(detailIdParam);
+  const selectedType = validateType(contentParam);
+
+  const handleModalOpen = useCallback(
+    (id: number) => {
+      const params = new URLSearchParams();
+
+      if (query) params.set("q", query);
+      params.set("type", type);
+
+      params.set("detailId", id.toString());
+      params.set("content", type);
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    },
+    [query, type, pathname, router]
+  );
+
+  const handleClose = useCallback(() => {
+    const params = new URLSearchParams();
+
+    if (query) params.set("q", query);
+    params.set("type", type);
+
+    const queryString = params.toString();
+    router.push(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
+  }, [query, type, pathname, router]);
 
   useEffect(() => {
     if (selectedType && selectedId) {
@@ -72,6 +91,28 @@ function SearchTmp() {
 
     fetchData();
   }, [query, type, page]);
+
+  useEffect(() => {
+    // 원본 param이 있는데 검증 실패했으면
+    if (detailIdParam || contentParam) {
+      if (!selectedId || !selectedType) {
+        // URL 정리
+        const params = new URLSearchParams();
+        if (query) params.set("q", query);
+        if (type) params.set("type", type);
+        router.replace(`${pathname}?${params.toString()}`);
+      }
+    }
+  }, [
+    detailIdParam,
+    contentParam,
+    selectedId,
+    selectedType,
+    query,
+    type,
+    router,
+    pathname,
+  ]);
 
   return (
     <>
@@ -131,7 +172,7 @@ function SearchTmp() {
         <DetailModalOrg
           id={Number(selectedId)}
           onClose={handleClose}
-          type={selectedType as "movie" | "tv"}
+          type={selectedType}
         />
       )}
     </>

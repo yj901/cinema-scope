@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import MainTmp from "@/components/templates/MainTmp";
-import LoadingMol from "@/components/molecules/LoadingMol";
+import { MainLoadingMol } from "@/components/molecules/LoadingMol";
 
 export default function Tvpg() {
   return (
-    <Suspense fallback={<LoadingMol />}>
+    <Suspense fallback={<MainLoadingMol />}>
       <MainTmp
         type="tv"
         sections={[
