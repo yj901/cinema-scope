@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronRight, Search } from "lucide-react";
+import { ChevronRight, Search, Home, RefreshCw } from "lucide-react";
 import { motion } from "framer-motion";
 import clsx from "clsx";
 
@@ -66,6 +66,44 @@ export function ToggleBtn({ children, isActive, onClick }: ToggleBtnProps) {
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
         />
       )}
+    </button>
+  );
+}
+
+export function HomeBtn({ children, onClick, className }: BaseBtnProps) {
+  return (
+    <button
+      onClick={onClick}
+      className={clsx(
+        "px-4.5 md:px-5 py-2 md:py-3 lg:px-7 lg:py-3.5 text-[13px] md:text-[14px] lg:text-[15px] 2xl:text-base font-medium rounded-full flex items-center justify-center gap-[3px] md:gap-[4px] lg:gap-1.5 text-zinc-900 hover:text-white bg-white cursor-pointer hover:bg-[var(--brand-primary)] transition",
+        className
+      )}
+    >
+      <Home
+        size={18}
+        className="w-[14px] md:w-[15px] lg:w-[16px] 2xl:w-[18px]"
+        strokeWidth={2}
+      />
+      {children}
+    </button>
+  );
+}
+
+export function ResetBtn({ children, onClick, className }: BaseBtnProps) {
+  return (
+    <button
+      onClick={onClick}
+      className={clsx(
+        "px-4.5 md:px-5 py-2 md:py-2.5 lg:px-7 lg:py-3 text-[13px] md:text-[14px] lg:text-[15px] 2xl:text-base font-medium rounded-full flex items-center justify-center gap-[4px] md:gap-[6px] lg:gap-2 text-zinc-900 hover:text-white bg-white cursor-pointer hover:bg-[var(--brand-primary)] transition",
+        className
+      )}
+    >
+      <RefreshCw
+        size={18}
+        className="w-[14px] md:w-[15px] lg:w-[16px] 2xl:w-[18px]"
+        strokeWidth={2}
+      />
+      {children}
     </button>
   );
 }
